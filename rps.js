@@ -75,3 +75,26 @@ document.querySelector('.js-reset-button').addEventListener('click', () => {
     document.querySelector('.js-moves')
         .innerHTML = '';
 });
+
+const autoplayButton = document.querySelector('.js-auto-play-button');
+autoplayButton.addEventListener('click', autoplay);
+
+let isAutoPlaying = false;
+let intervalId;
+function autoplay(){
+    if(!isAutoPlaying){
+        const playerMove = pickComputerMove();
+        playGame(playerMove); // added this so that game starts right away for the first time...
+        
+        intervalId = setInterval(() => {
+            const playerMove = pickComputerMove();
+            playGame(playerMove);
+        }, 1000);
+        isAutoPlaying = true;
+        autoplayButton.innerHTML = `stop`;
+    }else{
+        clearInterval(intervalId);
+        isAutoPlaying = false;
+        autoplayButton.innerHTML = `Auto Play`;
+    }
+}
